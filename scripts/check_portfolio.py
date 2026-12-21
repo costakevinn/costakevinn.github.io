@@ -22,7 +22,7 @@ if projects is None or icons is None:
     for e in errors: print("ERROR:", e)
     sys.exit(1)
 
-CATS = {"ml", "data"}
+CATS = {"ml", "data", "tools"}
 seen = set()
 used = set()
 for i, p in enumerate(projects.get("projects", []), 1):
