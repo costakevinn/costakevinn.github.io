@@ -76,12 +76,13 @@ Field rules:
 |---|---|---|---|
 | `"ml"` | "Machine Learning Projects" | ML | yes |
 | `"data"` | "Data Projects" | Data | yes |
+| `"tools"` | "Tools & Automation" | Tool | yes |
 | anything else | **nowhere on home** | Data (fallback) | yes, but filters won't match |
 
-Current split (9 projects): **ml** = FilinGPT, ProbNN, GPredict, Probabilistic ML Thesis,
-Time-Series Distance Estimation; **data** = ParamInsight, OptLearn, ChinookAnalytics, RetailSQL.
-Note: the root `README.md` lists ParamInsight and OptLearn under "Machine Learning" and
-Time-Series under "Data & Analytics" — the opposite of the site. Decide which is right and keep both in sync.
+Current split (14 projects): **ml** (7) = VolumeVision, FilinGPT, ProbNN, GPredict, Probabilistic ML Thesis,
+Time-Series Distance Estimation, ULBFraudXGB; **data** (5) = EllipticPlatform, ParamInsight, OptLearn,
+ChinookAnalytics, RetailSQL; **tools** (2) = HireLLMe, CVGit.
+The root `README.md` "Selected Projects" is generated from `projects.json` by `scripts/sync_readme.py`, so it follows these categories.
 
 Rule of thumb: models, training, probabilistic/statistical learning -> `ml`;
 SQL, ETL, modeling of databases, analytics, pipelines -> `data`.
@@ -92,7 +93,7 @@ Values are exact lowercase strings. A typo (`"ML"`, `"Data "`) makes the project
    and the 3 ids (`<x>-carousel`, `<x>-prev`, `<x>-next`).
 2. `script.js` -> `renderHomeCarousels()`: add the filter, the `innerHTML` injection, the two
    `bindCarouselButtons(...)` / `scrollToCard(...)` calls for the new ids.
-3. `script.js` -> `renderProjectCard()`: tag is `category === "ml" ? "ML" : "Data"`; extend it with the new label.
+3. `script.js` -> `renderProjectCard()`: tag is `category === "ml" ? "ML" : category === "tools" ? "Tool" : "Data"`; extend it with the new label.
 4. `pages/projects.html`: add a chip next to the existing ones
    (`All` = `all`, `Machine Learning` = `ml`, `Data & Analytics` = `data`), e.g.
    `<button class="chip" data-filter="systems" type="button">Systems</button>`
@@ -120,9 +121,10 @@ Two separate things share the word "icons":
 3. Use `"Tech Name"` in the `techs` of at least one project.
 4. Run the check script. Icons are displayed at 22 px (cards) and 24 px (footer).
 
-Currently mapped (16): Python, NumPy, Pandas, SciPy, Matplotlib, scikit-learn, TensorFlow, Keras, PyTorch,
-OpenCV, PostgreSQL, SQL, Docker, Jupyter, Astropy, JSONL. Keras, OpenCV and Jupyter are mapped but not used
-by any project yet, so they don't show in the footer (13 icons shown today). Note the exact spelling:
+Currently mapped (27): Python, NumPy, Pandas, SciPy, Matplotlib, scikit-learn, TensorFlow, Keras, PyTorch,
+OpenCV, PostgreSQL, SQL, Docker, Jupyter, Astropy, JSONL, MediaPipe, DuckDB, XGBoost, GitHub Actions, Claude,
+Gmail, LaTeX, MLflow, FastAPI, Kafka, Airflow. Keras and Jupyter are mapped but not used by any project yet,
+so they don't show in the footer. Note the exact spelling:
 `scikit-learn` (lowercase), `PyTorch`, `PostgreSQL`, `JSONL`.
 
 Reuse the existing spelling for known techs (see current keys in `tech-icons.json`) —

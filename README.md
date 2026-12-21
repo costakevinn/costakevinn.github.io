@@ -56,10 +56,6 @@ End-to-end credit card fraud detection: layered SQL pipeline in DuckDB, XGBoost 
 End-to-end platform for illicit Bitcoin transaction detection: medallion layers with dbt and DuckDB, MLP and GraphSAGE models in PyTorch tracked in MLflow, FastAPI and PostgreSQL serving, a Kafka replay with verification, and an Airflow DAG running every stage in Docker.  
 → https://github.com/costakevinn/EllipticPlatform  
 
-**HireLLMe**  
-LLM-powered job triage pipeline: collects job alerts from Gmail and the Gupy search into bronze, silver and gold layers, triages each opening with any LLM against a candidate profile, and delivers one email per job, scheduled on GitHub Actions with no-loss error handling.  
-→ https://github.com/costakevinn/HireLLMe  
-
 **ParamInsight**  
 Bayesian statistical inference tool for parameter estimation, posterior analysis, and uncertainty quantification.  
 → https://github.com/costakevinn/ParamInsight  
@@ -75,6 +71,14 @@ Analytics engineering project implementing layered data modeling, validation wor
 **RetailSQL**  
 Relational database architecture project focused on schema design, integrity enforcement, indexing strategies, and query optimization.  
 → https://github.com/costakevinn/RetailSQL  
+
+---
+
+### Tools & Automation
+
+**HireLLMe**  
+LLM-powered job triage pipeline: collects job alerts from Gmail and the Gupy search into bronze, silver and gold layers, triages each opening with any LLM against a candidate profile, and delivers one email per job, scheduled on GitHub Actions with no-loss error handling.  
+→ https://github.com/costakevinn/HireLLMe  
 
 **CVGit**  
 Résumé generator: experience, projects and skills are written once in YAML, validated and combined through base and per-job CV inheritance, then compiled from LaTeX into PDFs in two languages and two styles (ATS-friendly and designed), with Docker and unit tests.  
