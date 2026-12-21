@@ -135,7 +135,7 @@ function renderProjectCard(project, techIconMap, showSkills = false) {
       <div class="project-body">
         <div class="project-head">
           <h3 class="project-title">${escapeHTML(name)}</h3>
-          <span class="tag">${category === "ml" ? "ML" : "Data"}</span>
+          <span class="tag">${category === "ml" ? "ML" : category === "tools" ? "Tool" : "Data"}</span>
         </div>
 
         <p class="project-desc">${escapeHTML(desc)}</p>
@@ -288,7 +288,8 @@ function bindCarouselButtons(viewportId, prevId, nextId) {
 async function renderHomeCarousels() {
   const mlViewport = document.getElementById("ml-carousel");
   const dataViewport = document.getElementById("data-carousel");
-  if (!mlViewport && !dataViewport) return;
+  const toolsViewport = document.getElementById("tools-carousel");
+  if (!mlViewport && !dataViewport && !toolsViewport) return;
 
   const projectsData = await loadJSON("/assets/projects/projects.json");
   const techIconMap = await loadJSON("/assets/projects/tech-icons.json");
@@ -296,15 +297,19 @@ async function renderHomeCarousels() {
   const all = projectsData.projects || [];
   const mlProjects = all.filter((p) => p?.["project-content"]?.category === "ml");
   const dataProjects = all.filter((p) => p?.["project-content"]?.category === "data");
+  const toolsProjects = all.filter((p) => p?.["project-content"]?.category === "tools");
 
   if (mlViewport) mlViewport.innerHTML = mlProjects.map((p) => renderCarouselCard(p, techIconMap)).join("");
   if (dataViewport) dataViewport.innerHTML = dataProjects.map((p) => renderCarouselCard(p, techIconMap)).join("");
+  if (toolsViewport) toolsViewport.innerHTML = toolsProjects.map((p) => renderCarouselCard(p, techIconMap)).join("");
 
   bindCarouselButtons("ml-carousel", "ml-prev", "ml-next");
   bindCarouselButtons("data-carousel", "data-prev", "data-next");
+  bindCarouselButtons("tools-carousel", "tools-prev", "tools-next");
 
   if (mlViewport) requestAnimationFrame(() => scrollToCard(mlViewport, 0));
   if (dataViewport) requestAnimationFrame(() => scrollToCard(dataViewport, 0));
+  if (toolsViewport) requestAnimationFrame(() => scrollToCard(toolsViewport, 0));
 }
 
 /* =========================
